@@ -1,0 +1,121 @@
+.search-header h2 {
+    font-size: 1.25rem;
+    margin-top: 0;
+}
+
+.search-header p {
+    color: var(--text-muted);
+    margin: 10px 0;
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.sort-select {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 10px;
+    background: var(--bg-surface);
+    color: var(--text-main);
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    color: var(--text-main);
+    min-width: 200px;
+}
+
+.search-btn {
+    border: 0;
+    border-radius: var(--radius);
+    padding: 10px 16px;
+    background: var(--accent);
+    color: white;
+}
+
+.search-btn:hover {
+    background: var(--accent-hover);
+}
+
+.results-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.search-status {
+    color: var(--text-muted);
+}
+
+.author-works,
+.author-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.author-card,
+.book-card {
+    display: flex;
+    flex-direction: column;
+    width: 180px;
+    box-sizing: border-box;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    background: var(--bg-surface);
+    padding: 10px;
+}
+
+.author-card img,
+.book-cover img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius);
+}
+
+.book-cover {
+    display: flex;
+    height: 120px;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-page);
+    border-radius: var(--radius);
+    color: var(--text-muted);
+}
+
+.book-info h3 {
+    margin: 8px 0 4px;
+    font-size: 0.95rem;
+}
+
+.book-author,
+.book-year {
+    margin: 0 0 3px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+}
+
+.star-btn {
+    margin-top: auto;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 6px;
+    font-size: 0.82rem;
+    background: var(--bg-surface);
+    color: var(--text-main);
+}
+
+.star-btn.is-starred {
+    color: var(--star);
+}

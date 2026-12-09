@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Books</title>
+    <link rel="stylesheet" href="./css/shared.css">
+    <link rel="stylesheet" href="./css/search.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1>Bookly</h1>
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="./index.html">Home</a></li>
+                <li class="nav-item"><a class="active" href="./search_books.html" aria-current="page">Search Books</a></li>
+                <li class="nav-item"><a href="./search_authors.html">Search Authors</a></li>
+                <li class="nav-item"><a href="./starred.html">Starred</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="search-header">
+            <h2>Search Books</h2>
+            <p>Find books by title. Explore our extensive collection and discover new reads.</p>
+        </div>
+
+        <form id="book-search-form" class="search-container">
+            <input type="text" id="book-input" class="search-input" placeholder="Search for books...">
+            <select id="book-sort" class="sort-select" aria-label="Sort books">
+                <option value="" selected>Relevance</option>
+                <option value="new">Newest</option>
+                <option value="old">Oldest</option>
+                <option value="rating">Rating</option>
+            </select>
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+
+        <p id="search-status" class="search-status" role="status"></p>
+        <div id="book-results" class="results-container"></div>
+    </main>
+    <script src="./js/nav-bar.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/book-ui.js"></script>
+    <script src="./js/search-books.js"></script>
+</body>
+
+</html>

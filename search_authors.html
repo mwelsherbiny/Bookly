@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Authors</title>
+    <link rel="stylesheet" href="./css/shared.css">
+    <link rel="stylesheet" href="./css/search.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1>Bookly</h1>
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="./index.html">Home</a></li>
+                <li class="nav-item"><a href="./search_books.html">Search Books</a></li>
+                <li class="nav-item"><a class="active" href="./search_authors.html" aria-current="page">Search Authors</a></li>
+                <li class="nav-item"><a href="./starred.html">Starred</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="search-header">
+            <h2>Search Authors</h2>
+            <p>Find authors and explore their works.</p>
+        </div>
+
+        <form id="author-search-form" class="search-container">
+            <input type="text" id="author-input" class="search-input" placeholder="Search for authors...">
+            <button type="submit" class="search-btn">Search</button>
+        </form>
+
+        <p id="author-status" class="search-status" role="status"></p>
+        <div id="author-results" class="results-container"></div>
+        <div id="author-detail" class="author-detail"></div>
+    </main>
+    <script src="./js/nav-bar.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/book-ui.js"></script>
+    <script src="./js/search-authors.js"></script>
+</body>
+
+</html>

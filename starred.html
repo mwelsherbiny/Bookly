@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starred - Bookly</title>
+    <link rel="stylesheet" href="./css/shared.css">
+    <link rel="stylesheet" href="./css/starred.css">
+</head>
+
+<body>
+    <header class="header">
+        <h1>Bookly</h1>
+        <nav>
+            <ul class="nav-list">
+                <li class="nav-item"><a href="./index.html">Home</a></li>
+                <li class="nav-item"><a href="./search_books.html">Search Books</a></li>
+                <li class="nav-item"><a href="./search_authors.html">Search Authors</a></li>
+                <li class="nav-item">
+                    <a class="active" href="./starred.html" aria-current="page">
+                        Starred
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="starred-header">
+            <h2>Starred</h2>
+            <p>Keep track of your favorite books.</p>
+        </div>
+
+        <div class="starred-books">
+            <div class="starred-toolbar">
+                <button type="button" id="clear-starred" class="search-btn">Clear Starred</button>
+            </div>
+            <p id="starred-status" class="search-status" role="status"></p>
+            <div id="starred-results" class="results-container"></div>
+        </div>
+    </main>
+    <script src="./js/nav-bar.js"></script>
+    <script src="./js/storage.js"></script>
+    <script src="./js/book-ui.js"></script>
+    <script src="./js/starred.js"></script>
+</body>
+
+</html>
