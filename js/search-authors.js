@@ -1,73 +1,88 @@
-const form = document.getElementById("author-search-form");
-const input = document.getElementById("author-input");
-const statusEl = document.getElementById("author-status");
-const resultsEl = document.getElementById("author-results");
-const detailEl = document.getElementById("author-detail");
+const authorForm = document.getElementById("author-search-form");
 
-function createAuthorCard(author) {
-    return `
-        <article class="author-card" data-id="${author.id}">
-            <div class="book-cover">
-                <img src="https://covers.openlibrary.org/a/olid/${author.id}-M.jpg?default=false"
-                     alt="${author.name}"
-                     onerror="this.parentElement.textContent = 'No Cover'">
-            </div>
-            <h3>${author.name}</h3>
-            ${author.birthDate ? `<p>Born: ${author.birthDate}</p>` : ""}
-            ${author.topWork ? `<p>Top work: ${author.topWork}</p>` : ""}
-            <p>${author.workCount} works</p>
-        </article>
-    `;
-}
+if (authorForm) {
+    const authorInput = document.getElementById("author-input");
+    const statusEl = document.getElementById("author-status");
+    const resultsEl = document.getElementById("author-results");
+    const detailEl = document.getElementById("author-detail");
 
-async function searchAuthors(query) {
-    statusEl.textContent = "Searching authors...";
-    resultsEl.innerHTML = "";
-    detailEl.innerHTML = "";
+    function createAuthorCard(author) {
+        const col = document.createElement("div");
+        col.className = "col-6 col-md-3";
 
-    try {
-        const authors = await fetchAuthors(query);
-
-        if (authors.length === 0) {
-            statusEl.textContent = "No authors found.";
-            return;
-        }
-
-        statusEl.textContent = "";
-        resultsEl.innerHTML = authors.map(createAuthorCard).join("");
-    } catch {
-        statusEl.textContent = "Something went wrong. Please try again.";
-    }
-}
-
-async function showAuthorDetails(authorId) {
-    detailEl.innerHTML = "<p>Loading author details...</p>";
-
-    try {
-        const author = await fetchAuthorDetails(authorId);
-
-        detailEl.innerHTML = `
-            <div class="author-bio-box">
-                <h3>${author.name}</h3>
-                <p>${author.bio}</p>
-            </div>
-            <div class="author-works"></div>
+        col.innerHTML = `
+            <article class="card h-100" role="button">
+                <div class="book-cover ratio ratio-4x3 rounded-top overflow-hidden">
+                    <div class="d-flex align-items-center justify-content-center text-muted">
+                        <img src="https://covers.openlibrary.org/a/olid/${author.id}-M.jpg?default=false"
+                             alt="Author photo"
+                             class="w-100 h-100 object-fit-cover"
+                             onerror="this.parentElement.textContent = 'No Cover'">
+                    </div>
+                </div>
+                <div class="card-body d-flex flex-column">
+                    <h6>${author.name}</h6>
+                    ${author.birthDate ? `<p class="small text-muted mb-1">Born: ${author.birthDate}</p>` : ""}
+                    ${author.topWork ? `<p class="small text-muted mb-1">Top work: ${author.topWork}</p>` : ""}
+                    <p class="small text-muted mb-0 mt-auto">${author.workCount} works</p>
+                </div>
+            </article>
         `;
 
-        const worksEl = detailEl.querySelector(".author-works");
-        author.works.forEach((work) => worksEl.appendChild(createBookCard(work)));
-    } catch {
-        detailEl.innerHTML = "<p>Could not load author details.</p>";
+        col.addEventListener("click", () => {
+            showAuthorDetails(author.id);
+        });
+
+        return col;
     }
+
+    async function searchAuthors() {
+        const query = authorInput.value.trim();
+        if (!query) return;
+
+        statusEl.textContent = "Searching authors...";
+        resultsEl.innerHTML = "";
+        detailEl.innerHTML = "";
+
+        try {
+            const authors = await fetchAuthors(query);
+
+            if (authors.length === 0) {
+                statusEl.textContent = "No authors found.";
+                return;
+            }
+
+            statusEl.textContent = "";
+            authors.forEach((author) => resultsEl.appendChild(createAuthorCard(author)));
+        } catch {
+            statusEl.textContent = "Something went wrong.";
+        }
+    }
+
+    async function showAuthorDetails(authorId) {
+        detailEl.innerHTML = '<p class="text-muted">Loading author details...</p>';
+        detailEl.scrollIntoView();
+
+        try {
+            const author = await fetchAuthorDetails(authorId);
+
+            detailEl.innerHTML = `
+                <div class="card p-3 mb-3">
+                    <h5>${author.name}</h5>
+                    <p class="text-muted mb-0">${author.bio}</p>
+                </div>
+                <div class="author-works row g-3"></div>
+            `;
+
+            const worksEl = detailEl.querySelector(".author-works");
+            author.works.forEach((work) => worksEl.appendChild(createBookCard(work)));
+        } catch {
+            detailEl.innerHTML = '<p class="text-muted">Could not load author details.</p>';
+        }
+    }
+
+    authorForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        searchAuthors();
+    });
 }
-
-form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const query = input.value.trim();
-    if (query) searchAuthors(query);
-});
-
-resultsEl.addEventListener("click", (e) => {
-    const card = e.target.closest(".author-card");
-    if (card) showAuthorDetails(card.dataset.id);
-});

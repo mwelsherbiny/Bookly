@@ -1,8 +1,8 @@
-const resultsEl = document.getElementById("starred-results");
-const statusEl = document.getElementById("starred-status");
-const clearBtn = document.getElementById("clear-starred");
-
 function showStarredBooks() {
+    const resultsEl = document.getElementById("starred-results");
+    if (!resultsEl) return;
+
+    const statusEl = document.getElementById("starred-status");
     const books = Object.values(getStarredBooks());
     resultsEl.innerHTML = "";
 
@@ -11,13 +11,19 @@ function showStarredBooks() {
         return;
     }
 
-    statusEl.textContent = `${books.length} saved books`;
+    statusEl.textContent = `Saved books: ${books.length}`;
     books.forEach((book) => resultsEl.appendChild(createBookCard(book)));
 }
 
-clearBtn.addEventListener("click", () => {
-    clearStarredBooks();
-    showStarredBooks();
-});
+const starredResults = document.getElementById("starred-results");
 
-showStarredBooks();
+if (starredResults) {
+    const clearBtn = document.getElementById("clear-starred");
+
+    clearBtn.addEventListener("click", () => {
+        clearStarredBooks();
+        showStarredBooks();
+    });
+
+    showStarredBooks();
+}

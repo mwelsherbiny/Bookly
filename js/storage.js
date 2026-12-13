@@ -1,23 +1,25 @@
-const STORAGE_KEY = "bookly_starred";
+const storageKey = "bookly_starred";
 
 function getStarredBooks() {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    return JSON.parse(localStorage.getItem(storageKey)) || {};
 }
 
 function toggleStar(book) {
     const starred = getStarredBooks();
+    let isStarred = false;
 
     if (starred[book.key]) {
         delete starred[book.key];
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(starred));
-        return false;
+        isStarred = false;
+    } else {
+        starred[book.key] = book;
+        isStarred = true;
     }
 
-    starred[book.key] = book;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(starred));
-    return true;
+    localStorage.setItem(storageKey, JSON.stringify(starred));
+    return isStarred;
 }
 
 function clearStarredBooks() {
-    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(storageKey);
 }
