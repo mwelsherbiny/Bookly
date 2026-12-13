@@ -1,0 +1,41 @@
+.search-header h2 {
+    font-size: 1.25rem;
+    margin-top: 0;
+}
+
+.search-header p {
+    color: var(--text-muted);
+    margin: 10px 0;
+}
+
+.search-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.search-input,
+.sort-select {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    background: var(--bg-surface);
+    color: var(--text-main);
+}
+
+.search-input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.author-card {
+    cursor: pointer;
+}
+
+.author-works,
+.author-detail {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
