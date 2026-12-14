@@ -1,8 +1,8 @@
 function createBookCard(book) {
-    const isStarred = Boolean(getStarredBooks()[book.key]);
+    const inLibrary = Boolean(getLibrary()[book.key]);
 
     const col = document.createElement("div");
-    col.className = "col-6 col-md-3";
+    col.className = "col-12 col-sm-6 col-md-3";
 
     const cover = book.coverId
         ? `<img src="https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg?default=false" alt="Book cover" class="w-100 h-100 object-fit-cover" onerror="this.parentElement.textContent = 'No Cover'">`
@@ -17,26 +17,20 @@ function createBookCard(book) {
                 <h6>${book.title}</h6>
                 <p class="small text-muted mb-1">${book.author}</p>
                 ${book.year ? `<p class="small text-muted mb-2">${book.year}</p>` : ""}
+                <button type="button" class="btn btn-sm ${inLibrary ? "btn-success" : "btn-outline-secondary"} mt-auto">
+                    ${inLibrary ? "✓ In Library" : "+ Add to Library"}
+                </button>
             </div>
         </article>
     `;
 
-    const starBtn = document.createElement("button");
-    starBtn.type = "button";
-    starBtn.className = isStarred ? "btn btn-sm btn-warning mt-auto" : "btn btn-sm btn-outline-secondary mt-auto";
-    starBtn.textContent = isStarred ? "★ Starred" : "☆ Star";
-
-    starBtn.addEventListener("click", () => {
-        const nowStarred = toggleStar(book);
-        starBtn.className = nowStarred ? "btn btn-sm btn-warning mt-auto" : "btn btn-sm btn-outline-secondary mt-auto";
-        starBtn.textContent = nowStarred ? "★ Starred" : "☆ Star";
-
-        if (typeof showStarredBooks === "function") {
-            showStarredBooks();
-        }
+    const actionBtn = col.querySelector("button");
+    actionBtn.addEventListener("click", () => {
+        const added = toggleLibraryBook(book);
+        actionBtn.className = `btn btn-sm ${added ? "btn-success" : "btn-outline-secondary"} mt-auto`;
+        actionBtn.textContent = added ? "✓ In Library" : "+ Add to Library";
     });
 
-    col.querySelector(".card-body").appendChild(starBtn);
     return col;
 }
 

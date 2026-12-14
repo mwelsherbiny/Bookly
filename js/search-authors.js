@@ -8,7 +8,7 @@ if (authorForm) {
 
     function createAuthorCard(author) {
         const col = document.createElement("div");
-        col.className = "col-6 col-md-3";
+        col.className = "col-12 col-sm-6 col-md-3";
 
         col.innerHTML = `
             <article class="card h-100" role="button">
@@ -38,7 +38,14 @@ if (authorForm) {
 
     async function searchAuthors() {
         const query = authorInput.value.trim();
-        if (!query) return;
+        if (!query) {
+            statusEl.textContent = "Please enter a search query.";
+            return;
+        }
+        if (query.length < 3) {
+            statusEl.textContent = "Please enter at least 3 characters.";
+            return;
+        }
 
         statusEl.textContent = "Searching authors...";
         resultsEl.innerHTML = "";
