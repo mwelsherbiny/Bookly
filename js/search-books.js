@@ -2,32 +2,39 @@ function createBookCard(book) {
     const inLibrary = Boolean(getLibrary()[book.key]);
 
     const col = document.createElement("div");
-    col.className = "col-12 col-sm-6 col-md-3";
+    col.className = "col-sm-6 col-md-3";
 
     const cover = book.coverId
-        ? `<img src="https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg?default=false" alt="Book cover" class="w-100 h-100 object-fit-cover" onerror="this.parentElement.textContent = 'No Cover'">`
+        ? `<img src="https://covers.openlibrary.org/b/id/${book.coverId}-M.jpg?default=false" alt="Book cover" class="w-100 h-100 object-fit-cover">`
         : "No Cover";
 
     col.innerHTML = `
         <article class="card h-100">
-            <div class="book-cover ratio ratio-4x3 rounded-top overflow-hidden">
-                <div class="d-flex align-items-center justify-content-center text-muted">${cover}</div>
+            <div class="bg-light d-flex align-items-center justify-content-center" style="height: 180px">
+                ${cover}
             </div>
             <div class="card-body d-flex flex-column">
                 <h6>${book.title}</h6>
-                <p class="small text-muted mb-1">${book.author}</p>
-                ${book.year ? `<p class="small text-muted mb-2">${book.year}</p>` : ""}
-                <button type="button" class="btn btn-sm ${inLibrary ? "btn-success" : "btn-outline-secondary"} mt-auto">
-                    ${inLibrary ? "✓ In Library" : "+ Add to Library"}
+                <p class="text-muted">${book.author}${book.year ? ` (${book.year})` : ""}</p>
+                <button type="button" class="btn ${inLibrary ? "btn-success" : "btn-outline-secondary"} mt-auto">
+                    ${inLibrary ? "In Library" : "Add to Library"}
                 </button>
             </div>
         </article>
     `;
 
+    // handles unavailable cover images
+    const img = col.querySelector("img");
+    if (img) {
+        img.addEventListener("error", function () {
+            img.parentElement.textContent = "No Cover";
+        });
+    }
+
     const actionBtn = col.querySelector("button");
-    actionBtn.addEventListener("click", () => {
+    actionBtn.addEventListener("click", function () {
         const added = toggleLibraryBook(book);
-        actionBtn.className = `btn btn-sm ${added ? "btn-success" : "btn-outline-secondary"} mt-auto`;
+        actionBtn.className = `btn ${added ? "btn-success" : "btn-outline-secondary"} mt-auto`;
         actionBtn.textContent = added ? "✓ In Library" : "+ Add to Library";
     });
 
@@ -44,10 +51,6 @@ if (bookForm) {
 
     async function searchBooks() {
         const query = bookInput.value.trim();
-        if (!query) {
-            statusEl.textContent = "Please enter a search query.";
-            return;
-        }
         if (query.length < 3) {
             statusEl.textContent = "Please enter at least 3 characters.";
             return;
@@ -64,14 +67,16 @@ if (bookForm) {
                 return;
             }
 
-            statusEl.textContent = "Search complete. Showing results:";
-            books.forEach((book) => resultsEl.appendChild(createBookCard(book)));
+            statusEl.textContent = "";
+            for (let i = 0; i < books.length; i++) {
+                resultsEl.appendChild(createBookCard(books[i]));
+            }
         } catch {
             statusEl.textContent = "Something went wrong.";
         }
     }
 
-    bookForm.addEventListener("submit", (e) => {
+    bookForm.addEventListener("submit", function (e) {
         e.preventDefault();
         searchBooks();
     });

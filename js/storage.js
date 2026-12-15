@@ -1,7 +1,11 @@
 const storageKey = "bookly_library";
 
 function getLibrary() {
-    return JSON.parse(localStorage.getItem(storageKey)) || {};
+    const libraryData = localStorage.getItem(storageKey);
+    if (libraryData == null) {
+        return {};
+    }
+    return JSON.parse(libraryData);
 }
 
 function toggleLibraryBook(book) {

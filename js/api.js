@@ -6,13 +6,19 @@ async function fetchBooks(query, sort = "") {
     const res = await fetch(url);
     const data = await res.json();
 
-    return data.docs.map((book) => ({
-        key: book.key,
-        title: book.title || "Untitled",
-        author: book.author_name?.[0] || "Unknown Author",
-        year: book.first_publish_year || "",
-        coverId: book.cover_i || null,
-    }));
+    const displayedBooks = [];
+    for (let i = 0; i < data.docs.length; i++) {
+        const book = {
+            key: data.docs[i].key,
+            title: data.docs[i].title || "Untitled",
+            author: data.docs[i].author_name?.[0] || "Unknown Author",
+            year: data.docs[i].first_publish_year || "",
+            coverId: data.docs[i].cover_i || null,
+        };
+        displayedBooks.push(book);
+    }
+    
+    return displayedBooks;
 }
 
 async function fetchAuthors(query) {
@@ -21,42 +27,44 @@ async function fetchAuthors(query) {
     const res = await fetch(url);
     const data = await res.json();
 
-    return data.docs.map((author) => ({
-        id: author.key,
-        name: author.name || "Unknown Author",
-        birthDate: author.birth_date || "",
-        topWork: author.top_work || "",
-        workCount: author.work_count || 0,
-    }));
+    const displayedAuthors = [];
+    for (let i = 0; i < data.docs.length; i++) {
+        const author = {
+            id: data.docs[i].key,
+            name: data.docs[i].name || "Unknown Author",
+            birthDate: data.docs[i].birth_date || "",
+            topWork: data.docs[i].top_work || "",
+            workCount: data.docs[i].work_count || 0,
+        };
+        displayedAuthors.push(author);
+    }
+
+    return displayedAuthors;
 }
 
 async function fetchAuthorDetails(authorId) {
     const infoRes = await fetch(`${apiBase}/authors/${authorId}.json`);
-    const info = await infoRes.json();
+    const infoData = await infoRes.json();
 
     const worksRes = await fetch(`${apiBase}/authors/${authorId}/works.json?limit=8`);
     const worksData = await worksRes.json();
 
     let works = [];
-    if (worksData.entries) {
-        works = worksData.entries.map((work) => ({
-            key: work.key,
-            title: work.title || "Untitled",
-            author: info.name || "Unknown Author",
-            year: "",
-            coverId: work.covers?.[0] || null,
-        }));
+    for (let i = 0; i < worksData.entries.length; i++) {
+        const work = {
+            key: worksData.entries[i].key,
+            title: worksData.entries[i].title || "Untitled",
+            author: infoData.name || "Unknown Author",
+            coverId: worksData.entries[i].covers?.[0] || null,
+        };
+        works.push(work);
     }
 
-    let bio = "No biography available.";
-    if (typeof info.bio === "string") {
-        bio = info.bio;
-    } else if (info.bio && info.bio.value) {
-        bio = info.bio.value;
-    }
+    // Open Library returns bio as either a string or { value: "..." }
+    const bio = infoData.bio?.value || infoData.bio || "No biography available.";
 
     return {
-        name: info.name || "Unknown Author",
+        name: infoData.name || "Unknown Author",
         bio: bio,
         works: works,
     };
